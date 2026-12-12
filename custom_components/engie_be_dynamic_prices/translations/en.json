@@ -116,17 +116,11 @@
       "next_price_15min": {
         "name": "Next 15-min spot price"
       },
-      "average_price_15min": {
-        "name": "Average 15-min spot price today"
-      },
       "current_contract_price_15min": {
         "name": "Current contract price 15min"
       },
       "current_sell_price_15min": {
         "name": "Current sell price 15min"
-      },
-      "tomorrow_current_price": {
-        "name": "Tomorrow spot price (now)"
       },
       "tomorrow_average_price": {
         "name": "Tomorrow average spot price"
@@ -157,6 +151,12 @@
       },
       "tomorrow_max_price_15min": {
         "name": "Tomorrow max 15-min spot price"
+      },
+      "tomorrow_average_contract_price": {
+        "name": "Tomorrow average contract buy price"
+      },
+      "tomorrow_average_sell_price": {
+        "name": "Tomorrow average sell price"
       }
     },
     "binary_sensor": {
