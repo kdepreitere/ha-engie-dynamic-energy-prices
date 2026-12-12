@@ -40,6 +40,9 @@ SENSOR_DESCRIPTIONS: tuple[EngieSensorEntityDescription, ...] = (
         extra_attrs_fn=lambda d: {
             "all_prices_today": d.all_prices_today,
             "negative_hours_today": d.negative_price_hours_today,
+            "tomorrow_available": d.has_tomorrow,
+            "publication_time": d.publication_time,
+            "last_fetch": d.last_fetch.isoformat() if d.last_fetch else None,
         },
     ),
     EngieSensorEntityDescription(

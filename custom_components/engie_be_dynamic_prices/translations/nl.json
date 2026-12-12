@@ -3,17 +3,51 @@
     "step": {
       "user": {
         "title": "Engie Dynamische Prijzen",
-        "description": "Configureer uw Engie contractformule. Aankoopprijs = (vermenigvuldiger * spot + energievergoeding) + distributievergoeding. Verkoopprijs = spot - verkoopvergoeding.",
+        "description": "ENGIE vereist nu een login om de EPEX-prijzen te lezen. Meld je aan met je ENGIE-account; je krijgt een verificatiecode.",
+        "data": {
+          "username": "E-mailadres (ENGIE-account)",
+          "password": "Wachtwoord",
+          "mfa_method": "Verificatiecode versturen via"
+        }
+      },
+      "mfa": {
+        "title": "Verificatiecode",
+        "description": "Geef de code in die ENGIE je stuurde ({method}).",
+        "data": {
+          "code": "Code"
+        }
+      },
+      "formula": {
+        "title": "Contractformule",
+        "description": "Aankoopprijs = (vermenigvuldiger * spot + energievergoeding) + distributievergoeding. Verkoopprijs = spot - verkoopvergoeding.",
         "data": {
           "buy_multiplier": "Aankoopvermenigvuldiger",
           "buy_energy_fee": "Energievergoeding aankoop (EUR/kWh)",
           "buy_distribution_fee": "Distributievergoeding aankoop (EUR/kWh)",
           "sell_fee": "Verkoopvergoeding (EUR/kWh)"
         }
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw aanmelden bij ENGIE",
+        "description": "De ENGIE-login is verlopen (of deze integratie werd aangemaakt voor ENGIE een login vereiste). Meld opnieuw aan; je formule en sensoren blijven behouden.",
+        "data": {
+          "username": "E-mailadres (ENGIE-account)",
+          "password": "Wachtwoord",
+          "mfa_method": "Verificatiecode versturen via"
+        }
       }
     },
+    "error": {
+      "invalid_auth": "Aanmelding geweigerd. Controleer je e-mailadres en wachtwoord.",
+      "invalid_code": "Die code werd niet aanvaard. Probeer opnieuw.",
+      "cannot_connect": "Kan ENGIE niet bereiken.",
+      "unknown": "Onverwachte fout, zie de logs."
+    },
     "abort": {
-      "already_configured": "Engie Dynamische Prijzen is al geconfigureerd."
+      "already_configured": "Engie Dynamische Prijzen is al geconfigureerd.",
+      "reauth_successful": "Opnieuw aangemeld.",
+      "login_failed": "ENGIE rondde de login niet af na de code. Begin opnieuw.",
+      "cannot_connect": "Kan ENGIE niet bereiken."
     }
   },
   "options": {
@@ -31,43 +65,121 @@
   },
   "entity": {
     "sensor": {
-      "current_price": {"name": "Huidige spotprijs"},
-      "next_price": {"name": "Spotprijs volgend uur"},
-      "average_price": {"name": "Gemiddelde spotprijs vandaag"},
-      "min_price": {"name": "Minimale spotprijs vandaag"},
-      "max_price": {"name": "Maximale spotprijs vandaag"},
-      "current_contract_price": {"name": "Huidige contractaankoopprijs"},
-      "next_contract_price": {"name": "Contractaankoopprijs volgend uur"},
-      "average_contract_price": {"name": "Gemiddelde contractaankoopprijs vandaag"},
-      "min_contract_price": {"name": "Minimale contractaankoopprijs vandaag"},
-      "max_contract_price": {"name": "Maximale contractaankoopprijs vandaag"},
-      "current_sell_price": {"name": "Huidige verkoopprijs"},
-      "next_sell_price": {"name": "Verkoopprijs volgend uur"},
-      "average_sell_price": {"name": "Gemiddelde verkoopprijs vandaag"},
-      "min_sell_price": {"name": "Minimale verkoopprijs vandaag"},
-      "max_sell_price": {"name": "Maximale verkoopprijs vandaag"},
-      "current_price_15min": {"name": "Huidige 15-min spotprijs"},
-      "next_price_15min": {"name": "Volgende 15-min spotprijs"},
-      "average_price_15min": {"name": "Gemiddelde 15-min spotprijs vandaag"},
-      "current_contract_price_15min": {"name": "Huidige contractaankoopprijs 15min"},
-      "current_sell_price_15min": {"name": "Huidige verkoopprijs 15min"},
-      "tomorrow_current_price": {"name": "Morgen spotprijs (nu)"},
-      "tomorrow_average_price": {"name": "Morgen gemiddelde spotprijs"},
-      "tomorrow_min_price": {"name": "Morgen minimale spotprijs"},
-      "tomorrow_max_price": {"name": "Morgen maximale spotprijs"},
-      "tomorrow_min_contract_price": {"name": "Morgen minimale contractaankoopprijs"},
-      "tomorrow_max_contract_price": {"name": "Morgen maximale contractaankoopprijs"},
-      "tomorrow_min_sell_price": {"name": "Morgen minimale verkoopprijs"},
-      "tomorrow_max_sell_price": {"name": "Morgen maximale verkoopprijs"},
-      "tomorrow_average_price_15min": {"name": "Morgen gemiddelde 15-min spotprijs"},
-      "tomorrow_min_price_15min": {"name": "Morgen minimale 15-min spotprijs"},
-      "tomorrow_max_price_15min": {"name": "Morgen maximale 15-min spotprijs"}
+      "current_price": {
+        "name": "Huidige spotprijs"
+      },
+      "next_price": {
+        "name": "Spotprijs volgend uur"
+      },
+      "average_price": {
+        "name": "Gemiddelde spotprijs vandaag"
+      },
+      "min_price": {
+        "name": "Minimale spotprijs vandaag"
+      },
+      "max_price": {
+        "name": "Maximale spotprijs vandaag"
+      },
+      "current_contract_price": {
+        "name": "Huidige contractaankoopprijs"
+      },
+      "next_contract_price": {
+        "name": "Contractaankoopprijs volgend uur"
+      },
+      "average_contract_price": {
+        "name": "Gemiddelde contractaankoopprijs vandaag"
+      },
+      "min_contract_price": {
+        "name": "Minimale contractaankoopprijs vandaag"
+      },
+      "max_contract_price": {
+        "name": "Maximale contractaankoopprijs vandaag"
+      },
+      "current_sell_price": {
+        "name": "Huidige verkoopprijs"
+      },
+      "next_sell_price": {
+        "name": "Verkoopprijs volgend uur"
+      },
+      "average_sell_price": {
+        "name": "Gemiddelde verkoopprijs vandaag"
+      },
+      "min_sell_price": {
+        "name": "Minimale verkoopprijs vandaag"
+      },
+      "max_sell_price": {
+        "name": "Maximale verkoopprijs vandaag"
+      },
+      "current_price_15min": {
+        "name": "Huidige 15-min spotprijs"
+      },
+      "next_price_15min": {
+        "name": "Volgende 15-min spotprijs"
+      },
+      "average_price_15min": {
+        "name": "Gemiddelde 15-min spotprijs vandaag"
+      },
+      "current_contract_price_15min": {
+        "name": "Huidige contractaankoopprijs 15min"
+      },
+      "current_sell_price_15min": {
+        "name": "Huidige verkoopprijs 15min"
+      },
+      "tomorrow_current_price": {
+        "name": "Morgen spotprijs (nu)"
+      },
+      "tomorrow_average_price": {
+        "name": "Morgen gemiddelde spotprijs"
+      },
+      "tomorrow_min_price": {
+        "name": "Morgen minimale spotprijs"
+      },
+      "tomorrow_max_price": {
+        "name": "Morgen maximale spotprijs"
+      },
+      "tomorrow_min_contract_price": {
+        "name": "Morgen minimale contractaankoopprijs"
+      },
+      "tomorrow_max_contract_price": {
+        "name": "Morgen maximale contractaankoopprijs"
+      },
+      "tomorrow_min_sell_price": {
+        "name": "Morgen minimale verkoopprijs"
+      },
+      "tomorrow_max_sell_price": {
+        "name": "Morgen maximale verkoopprijs"
+      },
+      "tomorrow_average_price_15min": {
+        "name": "Morgen gemiddelde 15-min spotprijs"
+      },
+      "tomorrow_min_price_15min": {
+        "name": "Morgen minimale 15-min spotprijs"
+      },
+      "tomorrow_max_price_15min": {
+        "name": "Morgen maximale 15-min spotprijs"
+      }
     },
     "binary_sensor": {
-      "buy_price_negative": {"name": "Spot aankoopprijs negatief"},
-      "sell_price_negative": {"name": "Verkoopprijs onder drempel"},
-      "buy_price_15min_negative": {"name": "15-min spotprijs negatief"},
-      "tomorrow_has_negative_prices": {"name": "Morgen negatieve prijzen"}
+      "buy_price_negative": {
+        "name": "Spot aankoopprijs negatief"
+      },
+      "sell_price_negative": {
+        "name": "Verkoopprijs onder drempel"
+      },
+      "buy_price_15min_negative": {
+        "name": "15-min spotprijs negatief"
+      },
+      "tomorrow_has_negative_prices": {
+        "name": "Morgen negatieve prijzen"
+      }
+    }
+  },
+  "selector": {
+    "mfa_method": {
+      "options": {
+        "sms": "SMS",
+        "email": "E-mail"
+      }
     }
   }
 }

@@ -2,6 +2,8 @@
 
 A Home Assistant custom component that fetches EPEX day-ahead spot prices published by Engie Belgium and exposes them as sensors with optional contract formula applied.
 
+> **Version 2.0:** ENGIE now requires a login for its price API. The integration signs in with your ENGIE account (password + SMS or e-mail code) and keeps the session alive on its own. Existing installs show a **Reconfigure / Re-authenticate** prompt after updating; your sensors and formula are kept.
+
 ## Features
 
 - **Hourly spot prices** (today & tomorrow) — current, next, min, max, average
@@ -9,27 +11,34 @@ A Home Assistant custom component that fetches EPEX day-ahead spot prices publis
 - **Contract buy price** — applies your personal tariff formula on top of spot
 - **Contract sell price** — spot minus your injection fee
 - **Binary sensors** — alerts when spot or sell price goes negative
-- Prices update every 15 minutes; HTTP fetches only happen when new data is needed
-- Tomorrow's prices become available after ~14:00 (when EPEX publishes them)
+- Sensors switch exactly on each quarter-hour; HTTP fetches only happen when new data is needed
+- Tomorrow's prices are picked up shortly after ENGIE publishes them (~13:15), retried every 15 minutes until they arrive
+- Correct on daylight-saving days (23 or 25 hours) and independent of the host's time zone
 
 ## Installation
 
 ### HACS (recommended)
 
 1. Add this repository as a custom HACS repository (type: Integration).
-2. Search for **Engie Dynamic Prices** and install.
+2. Search for **Engie BE Dynamic Prices** and install.
 3. Restart Home Assistant.
 
 ### Manual
 
-1. Copy the `custom_components/engie_dynamic_prices` folder into your HA `config/custom_components/` directory.
+1. Copy the `custom_components/engie_be_dynamic_prices` folder into your HA `config/custom_components/` directory.
 2. Restart Home Assistant.
 
 ## Configuration
 
-Go to **Settings → Devices & Services → Add Integration** and search for **Engie Dynamic Prices**.
+Go to **Settings → Devices & Services → Add Integration** and search for **Engie BE Dynamic Prices**.
 
-You will be asked to enter four contract parameters that determine your actual buy and sell prices:
+1. **Sign in** with the e-mail address and password of your ENGIE account, and choose whether the verification code is sent by SMS or e-mail.
+2. **Enter the code** you received.
+3. **Enter your contract formula** (below).
+
+Your password is not stored: only the OAuth tokens are kept, and refreshed every minute like the ENGIE app does. If ENGIE ever invalidates the session (e.g. after a password change or a long Home Assistant outage), Home Assistant shows a re-authentication prompt.
+
+The four contract parameters determine your actual buy and sell prices:
 
 | Parameter | Description | Default |
 |---|---|---|
@@ -131,9 +140,11 @@ All binary sensors use device class `problem` so they appear as warnings in the 
 
 ## Requirements
 
-- Home Assistant 2024.1.0 or newer
-- Python package: `openpyxl >= 3.1.0` (installed automatically)
+- Home Assistant 2024.11.0 or newer
+- An ENGIE Belgium customer account (with SMS or e-mail verification)
 
 ## Data Source
 
-Prices are fetched from the public Engie Belgium EPEX export endpoint. The XLSX file contains quarter-hour (15-min) prices for a single day. Before ~14:00 the file holds today's prices; after ~14:00 it switches to tomorrow's. The coordinator keeps both sets in memory so today's prices remain available after the switch.
+Prices come from ENGIE Belgium's EPEX endpoint (`api.engie.be/engie/ms/pricing/v1/public/prices/epex`), which returns quarter-hour prices for today and tomorrow in one JSON call. Hourly values are the average of the four quarters of each hour.
+
+The ENGIE login flow (Auth0 with PKCE and SMS/e-mail MFA) is adapted from [DaanVervacke/hass-engie-be](https://github.com/DaanVervacke/hass-engie-be) (MIT licence). Use that integration if you want ENGIE account data beyond dynamic prices.

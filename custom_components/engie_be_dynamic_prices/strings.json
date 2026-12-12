@@ -3,17 +3,51 @@
     "step": {
       "user": {
         "title": "Engie BE Dynamic Prices",
-        "description": "Configure your Engie contract formula. Buy price = (multiplier * spot + energy_fee) + distribution_fee. Sell price = spot - sell_fee.",
+        "description": "ENGIE now requires a login to read the EPEX prices. Sign in with your ENGIE account; a verification code will be sent to you.",
+        "data": {
+          "username": "E-mail address (ENGIE account)",
+          "password": "Password",
+          "mfa_method": "Send the verification code by"
+        }
+      },
+      "mfa": {
+        "title": "Verification code",
+        "description": "Enter the code ENGIE sent you ({method}).",
+        "data": {
+          "code": "Code"
+        }
+      },
+      "formula": {
+        "title": "Contract formula",
+        "description": "Buy price = (multiplier * spot + energy_fee) + distribution_fee. Sell price = spot - sell_fee.",
         "data": {
           "buy_multiplier": "Buy multiplier",
           "buy_energy_fee": "Buy energy fee (EUR/kWh)",
           "buy_distribution_fee": "Buy distribution fee (EUR/kWh)",
           "sell_fee": "Sell fee (EUR/kWh)"
         }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to ENGIE again",
+        "description": "The ENGIE login expired (or this entry was created before ENGIE required one). Sign in again; your formula and sensors are kept.",
+        "data": {
+          "username": "E-mail address (ENGIE account)",
+          "password": "Password",
+          "mfa_method": "Send the verification code by"
+        }
       }
     },
+    "error": {
+      "invalid_auth": "Login rejected. Check your e-mail address and password.",
+      "invalid_code": "That code was not accepted. Try again.",
+      "cannot_connect": "Could not reach ENGIE.",
+      "unknown": "Unexpected error, see the logs."
+    },
     "abort": {
-      "already_configured": "Engie Dynamic Prices is already configured."
+      "already_configured": "Engie BE Dynamic Prices is already configured.",
+      "reauth_successful": "Signed in again.",
+      "login_failed": "ENGIE did not finish the login after the code. Please start again.",
+      "cannot_connect": "Could not reach ENGIE."
     }
   },
   "options": {
@@ -31,43 +65,121 @@
   },
   "entity": {
     "sensor": {
-      "current_price":                  {"name": "Current spot price"},
-      "next_price":                     {"name": "Next hour spot price"},
-      "average_price":                  {"name": "Average spot price today"},
-      "min_price":                      {"name": "Min spot price today"},
-      "max_price":                      {"name": "Max spot price today"},
-      "current_contract_price":         {"name": "Current contract buy price"},
-      "next_contract_price":            {"name": "Next hour contract buy price"},
-      "average_contract_price":         {"name": "Average contract buy price today"},
-      "min_contract_price":             {"name": "Min contract buy price today"},
-      "max_contract_price":             {"name": "Max contract buy price today"},
-      "current_sell_price":             {"name": "Current sell price"},
-      "next_sell_price":                {"name": "Next hour sell price"},
-      "average_sell_price":             {"name": "Average sell price today"},
-      "min_sell_price":                 {"name": "Min sell price today"},
-      "max_sell_price":                 {"name": "Max sell price today"},
-      "current_price_15min":            {"name": "Current 15-min spot price"},
-      "next_price_15min":               {"name": "Next 15-min spot price"},
-      "current_contract_price_15min":   {"name": "Current 15-min contract buy price"},
-      "current_sell_price_15min":       {"name": "Current 15-min sell price"},
-      "tomorrow_average_price":         {"name": "Tomorrow average spot price"},
-      "tomorrow_min_price":             {"name": "Tomorrow min spot price"},
-      "tomorrow_max_price":             {"name": "Tomorrow max spot price"},
-      "tomorrow_average_contract_price":{"name": "Tomorrow average contract buy price"},
-      "tomorrow_min_contract_price":    {"name": "Tomorrow min contract buy price"},
-      "tomorrow_max_contract_price":    {"name": "Tomorrow max contract buy price"},
-      "tomorrow_average_sell_price":    {"name": "Tomorrow average sell price"},
-      "tomorrow_min_sell_price":        {"name": "Tomorrow min sell price"},
-      "tomorrow_max_sell_price":        {"name": "Tomorrow max sell price"},
-      "tomorrow_average_price_15min":   {"name": "Tomorrow average 15-min spot price"},
-      "tomorrow_min_price_15min":       {"name": "Tomorrow min 15-min spot price"},
-      "tomorrow_max_price_15min":       {"name": "Tomorrow max 15-min spot price"}
+      "current_price": {
+        "name": "Current spot price"
+      },
+      "next_price": {
+        "name": "Next hour spot price"
+      },
+      "average_price": {
+        "name": "Average spot price today"
+      },
+      "min_price": {
+        "name": "Min spot price today"
+      },
+      "max_price": {
+        "name": "Max spot price today"
+      },
+      "current_contract_price": {
+        "name": "Current contract buy price"
+      },
+      "next_contract_price": {
+        "name": "Next hour contract buy price"
+      },
+      "average_contract_price": {
+        "name": "Average contract buy price today"
+      },
+      "min_contract_price": {
+        "name": "Min contract buy price today"
+      },
+      "max_contract_price": {
+        "name": "Max contract buy price today"
+      },
+      "current_sell_price": {
+        "name": "Current sell price"
+      },
+      "next_sell_price": {
+        "name": "Next hour sell price"
+      },
+      "average_sell_price": {
+        "name": "Average sell price today"
+      },
+      "min_sell_price": {
+        "name": "Min sell price today"
+      },
+      "max_sell_price": {
+        "name": "Max sell price today"
+      },
+      "current_price_15min": {
+        "name": "Current 15-min spot price"
+      },
+      "next_price_15min": {
+        "name": "Next 15-min spot price"
+      },
+      "current_contract_price_15min": {
+        "name": "Current 15-min contract buy price"
+      },
+      "current_sell_price_15min": {
+        "name": "Current 15-min sell price"
+      },
+      "tomorrow_average_price": {
+        "name": "Tomorrow average spot price"
+      },
+      "tomorrow_min_price": {
+        "name": "Tomorrow min spot price"
+      },
+      "tomorrow_max_price": {
+        "name": "Tomorrow max spot price"
+      },
+      "tomorrow_average_contract_price": {
+        "name": "Tomorrow average contract buy price"
+      },
+      "tomorrow_min_contract_price": {
+        "name": "Tomorrow min contract buy price"
+      },
+      "tomorrow_max_contract_price": {
+        "name": "Tomorrow max contract buy price"
+      },
+      "tomorrow_average_sell_price": {
+        "name": "Tomorrow average sell price"
+      },
+      "tomorrow_min_sell_price": {
+        "name": "Tomorrow min sell price"
+      },
+      "tomorrow_max_sell_price": {
+        "name": "Tomorrow max sell price"
+      },
+      "tomorrow_average_price_15min": {
+        "name": "Tomorrow average 15-min spot price"
+      },
+      "tomorrow_min_price_15min": {
+        "name": "Tomorrow min 15-min spot price"
+      },
+      "tomorrow_max_price_15min": {
+        "name": "Tomorrow max 15-min spot price"
+      }
     },
     "binary_sensor": {
-      "buy_price_negative":           {"name": "Spot buy price negative"},
-      "sell_price_negative":          {"name": "Sell price below threshold"},
-      "buy_price_15min_negative":     {"name": "15-min spot price negative"},
-      "tomorrow_has_negative_prices": {"name": "Tomorrow has negative prices"}
+      "buy_price_negative": {
+        "name": "Spot buy price negative"
+      },
+      "sell_price_negative": {
+        "name": "Sell price below threshold"
+      },
+      "buy_price_15min_negative": {
+        "name": "15-min spot price negative"
+      },
+      "tomorrow_has_negative_prices": {
+        "name": "Tomorrow has negative prices"
+      }
+    }
+  },
+  "selector": {
+    "mfa_method": {
+      "options": {
+        "sms": "SMS",
+        "email": "E-mail"
+      }
     }
   }
 }
