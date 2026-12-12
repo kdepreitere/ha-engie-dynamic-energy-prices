@@ -97,8 +97,8 @@ You can update these values at any time via **Settings → Devices & Services �
 |---|---|
 | `sensor.engie_current_price_15min` | Current 15-min slot spot price. Attributes: all 96 slots, negative slots. |
 | `sensor.engie_next_price_15min` | Next 15-min slot spot price |
-| `sensor.engie_current_contract_price_15min` | Current 15-min buy price after formula. Attributes: all 96 buy slots. |
-| `sensor.engie_current_sell_price_15min` | Current 15-min sell price. Attributes: all 96 sell slots. |
+| `sensor.engie_current_contract_price_15min` | Current 15-min buy price after formula. Attributes: all 96 buy slots today (`all_contract_prices_15min_today`) and tomorrow (`all_contract_prices_15min_tomorrow`, empty until published). |
+| `sensor.engie_current_sell_price_15min` | Current 15-min sell price. Attributes: all 96 sell slots today (`all_sell_prices_15min_today`) and tomorrow (`all_sell_prices_15min_tomorrow`, empty until published). |
 
 ### Tomorrow — spot (hourly, available after ~14:00)
 

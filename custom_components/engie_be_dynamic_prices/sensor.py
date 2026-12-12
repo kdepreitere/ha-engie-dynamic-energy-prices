@@ -201,6 +201,10 @@ SENSOR_DESCRIPTIONS: tuple[EngieSensorEntityDescription, ...] = (
                 {"slot": s["slot"], "price_eur_kwh": d._buy(s["price_eur_kwh"])}
                 for s in d.all_prices_15min_today
             ],
+            "all_contract_prices_15min_tomorrow": [
+                {"slot": s["slot"], "price_eur_kwh": d._buy(s["price_eur_kwh"])}
+                for s in d.all_prices_15min_tomorrow
+            ],
         },
     ),
     EngieSensorEntityDescription(
@@ -214,6 +218,10 @@ SENSOR_DESCRIPTIONS: tuple[EngieSensorEntityDescription, ...] = (
             "all_sell_prices_15min_today": [
                 {"slot": s["slot"], "price_eur_kwh": d._sell(s["price_eur_kwh"])}
                 for s in d.all_prices_15min_today
+            ],
+            "all_sell_prices_15min_tomorrow": [
+                {"slot": s["slot"], "price_eur_kwh": d._sell(s["price_eur_kwh"])}
+                for s in d.all_prices_15min_tomorrow
             ],
         },
     ),
